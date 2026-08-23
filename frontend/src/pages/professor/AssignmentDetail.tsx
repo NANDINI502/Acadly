@@ -82,7 +82,7 @@ export default function AssignmentDetail() {
           </div>
           <h1 className="text-3xl font-display font-bold text-text-primary">{assignment.title}</h1>
           <div className="flex gap-4 text-sm text-text-secondary">
-            <span>Invite Link: <a href={`/a/${assignment.inviteToken}`} className="text-accent hover:underline" target="_blank" rel="noreferrer">/a/{assignment.inviteToken}</a></span>
+            <span>Invite Link: <a href={`${window.location.origin}/a/${assignment.inviteToken}`} className="text-accent hover:underline" target="_blank" rel="noreferrer">{window.location.origin}/a/{assignment.inviteToken}</a></span>
           </div>
         </div>
         <div className="flex gap-3">
