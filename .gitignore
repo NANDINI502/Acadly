@@ -1,0 +1,8 @@
+# Acadly
+.env
+acadly.db
+__pycache__
+node_modules
+dist
+*.pyc
+.vite

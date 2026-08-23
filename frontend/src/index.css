@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --color-surface: #FAFAF8;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-sunken: #F0F0ED;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B6B6B;
+  --color-text-muted: #A0A0A0;
+  --color-border: #E5E5E0;
+  --color-border-subtle: #F0F0ED;
+  --color-accent: #5A7D9A;
+  --color-accent-hover: #4A6D8A;
+  --color-accent-light: #EBF2F7;
+  --color-success: #5B8C85;
+  --color-warning: #C4956A;
+  --color-danger: #C26B6B;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+@keyframes mesh {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(-45deg, #e2eafc, #edf2fb, #d7e3fc, #ccdbfd);
+  background-size: 400% 400%;
+  animation: mesh 15s ease infinite;
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
