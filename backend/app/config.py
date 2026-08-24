@@ -6,7 +6,7 @@ class Settings(BaseSettings):
     RESEND_API_KEY: str = ""
     OLLAMA_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "daa-llm"
-    FRONTEND_URL: str = "http://localhost:5173"
+    FRONTEND_URL: str = "https://acadly-tau.vercel.app"
     FAISS_INDEX_PATH: str = "data/faiss_index"
 
     # SMTP Settings
