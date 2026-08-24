@@ -1,33 +1,51 @@
-import httpx
+import smtplib
+import ssl
 import logging
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 from app.config import settings
 
 logger = logging.getLogger(__name__)
 
-def _send_vercel_email(subject: str, html_content: str, to_email: str):
-    api_secret = getattr(settings, 'EMAIL_API_SECRET', None)
-    
-    if not api_secret:
-        logger.info(f"Mock Email: To={to_email}, Subject={subject}")
+def _send_email(subject: str, html_content: str, to_email: str):
+    """Send email directly via SMTP from the backend."""
+    smtp_user = settings.SMTP_USERNAME
+    smtp_pass = settings.SMTP_PASSWORD
+    smtp_server = settings.SMTP_SERVER
+    smtp_port = settings.SMTP_PORT
+    smtp_from = settings.SMTP_FROM_EMAIL
+
+    if not smtp_user or not smtp_pass:
+        logger.info(f"[MOCK EMAIL] To={to_email}, Subject={subject}")
+        logger.info(f"[MOCK EMAIL] SMTP_USERNAME and SMTP_PASSWORD not set. Skipping real email.")
         return
 
-    url = f"{settings.FRONTEND_URL}/api/email"
-    headers = {
-        "x-api-key": api_secret,
-        "content-type": "application/json"
-    }
-    payload = {
-        "to": to_email,
-        "subject": subject,
-        "htmlContent": html_content
-    }
+    message = MIMEMultipart("alternative")
+    message["Subject"] = subject
+    message["From"] = f"Acadly <{smtp_from}>"
+    message["To"] = to_email
+
+    html_part = MIMEText(html_content, "html")
+    message.attach(html_part)
 
     try:
-        response = httpx.post(url, headers=headers, json=payload, timeout=10.0)
-        if response.status_code == 200:
-            logger.info(f"Email sent successfully to {to_email}.")
+        if smtp_port == 465:
+            # SSL connection
+            context = ssl.create_default_context()
+            with smtplib.SMTP_SSL(smtp_server, smtp_port, context=context) as server:
+                server.login(smtp_user, smtp_pass)
+                server.sendmail(smtp_from, to_email, message.as_string())
         else:
-            logger.error(f"Failed to send email to {to_email}. Vercel API Error: {response.status_code} - {response.text}")
+            # TLS connection (port 587)
+            context = ssl.create_default_context()
+            with smtplib.SMTP(smtp_server, smtp_port) as server:
+                server.ehlo()
+                server.starttls(context=context)
+                server.ehlo()
+                server.login(smtp_user, smtp_pass)
+                server.sendmail(smtp_from, to_email, message.as_string())
+
+        logger.info(f"Email sent successfully to {to_email}")
     except Exception as e:
         logger.error(f"Failed to send email to {to_email}: {e}")
 
@@ -45,7 +63,7 @@ def send_assignment_email(student_email: str, student_name: str, assignment_topi
         </body>
     </html>
     """
-    _send_vercel_email(f"New Assignment: {assignment_topic}", html_content, student_email)
+    _send_email(f"New Assignment: {assignment_topic}", html_content, student_email)
 
 def send_evaluation_email(student_email: str, student_name: str, assignment_title: str, score: float, max_score: float, results_link: str):
     html_content = f"""
@@ -61,7 +79,7 @@ def send_evaluation_email(student_email: str, student_name: str, assignment_titl
         </body>
     </html>
     """
-    _send_vercel_email(f"Results Available: {assignment_title}", html_content, student_email)
+    _send_email(f"Results Available: {assignment_title}", html_content, student_email)
 
 def send_verification_email(professor_email: str, professor_name: str, verify_link: str):
     html_content = f"""
@@ -76,7 +94,7 @@ def send_verification_email(professor_email: str, professor_name: str, verify_li
         </body>
     </html>
     """
-    _send_vercel_email("Verify your Acadly Account", html_content, professor_email)
+    _send_email("Verify your Acadly Account", html_content, professor_email)
 
 def send_password_reset_email(professor_email: str, professor_name: str, reset_link: str):
     html_content = f"""
@@ -92,4 +110,4 @@ def send_password_reset_email(professor_email: str, professor_name: str, reset_l
         </body>
     </html>
     """
-    _send_vercel_email("Reset your Acadly Password", html_content, professor_email)
+    _send_email("Reset your Acadly Password", html_content, professor_email)
