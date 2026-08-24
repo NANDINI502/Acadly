@@ -32,6 +32,7 @@ export const api = {
     verifyEmail: (token: string) => apiClient.get(`/auth/verify/${token}`),
     forgotPassword: (data: { email: string }) => apiClient.post('/auth/forgot-password', data),
     resetPassword: (data: any) => apiClient.post('/auth/reset-password', data),
+    resendVerification: (data: { email: string }) => apiClient.post('/auth/resend-verification', data),
     getMe: () => apiClient.get('/auth/me'),
   },
   assignments: {

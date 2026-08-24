@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Input } from '../../components/ui/Input';
 import { useAuth } from '../../hooks/useAuth';
+import { api } from '../../api/client';
 
 export default function Login() {
   const [isLogin, setIsLogin] = useState(true);
@@ -54,8 +55,28 @@ export default function Login() {
             </h2>
             
             {error && (
-              <div className="mb-6 p-4 bg-danger/10 border border-danger/20 rounded-xl text-danger text-sm font-medium">
-                {error}
+              <div className="mb-6 p-4 bg-danger/10 border border-danger/20 rounded-xl text-danger text-sm font-medium flex flex-col gap-2">
+                <div>{error}</div>
+                {error.includes('Email not verified') && email && (
+                  <button 
+                    type="button" 
+                    onClick={async () => {
+                      try {
+                        setLoading(true);
+                        const res = await api.auth.resendVerification({ email });
+                        setSuccess(res.data.message || 'Verification email sent. Please check your inbox.');
+                        setError('');
+                      } catch (err: any) {
+                        setError(err.response?.data?.detail || 'Failed to resend verification email.');
+                      } finally {
+                        setLoading(false);
+                      }
+                    }}
+                    className="text-xs font-bold underline text-danger hover:text-red-700 text-left w-max"
+                  >
+                    Resend Verification Email
+                  </button>
+                )}
               </div>
             )}
             

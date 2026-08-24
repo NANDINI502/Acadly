@@ -1,5 +1,6 @@
 import logging
 import random
+import json
 from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.assignment import Assignment

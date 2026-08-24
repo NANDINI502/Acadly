@@ -56,6 +56,27 @@ async def verify_email(token: str, db: AsyncSession = Depends(get_db)):
     
     return MessageResponse(message="Email successfully verified. You can now log in.")
 
+@router.post("/resend-verification", response_model=MessageResponse)
+async def resend_verification(req: ForgotPasswordRequest, background_tasks: BackgroundTasks, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(Professor).where(Professor.email == req.email))
+    professor = result.scalars().first()
+    
+    if not professor:
+        return MessageResponse(message="If your email is registered, a new verification link has been sent.")
+        
+    if professor.is_verified:
+        raise HTTPException(status_code=400, detail="Email is already verified.")
+        
+    token = secrets.token_urlsafe(32)
+    professor.verification_token = token
+    db.add(professor)
+    await db.commit()
+    
+    verify_link = f"{settings.FRONTEND_URL}/professor/verify/{token}"
+    background_tasks.add_task(send_verification_email, professor.email, professor.name, verify_link)
+    
+    return MessageResponse(message="If your email is registered, a new verification link has been sent.")
+
 @router.post("/login", response_model=TokenResponse)
 async def login(login_data: ProfessorLogin, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Professor).where(Professor.email == login_data.email))
