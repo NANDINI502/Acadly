@@ -40,32 +40,32 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-surface flex items-center justify-center p-4">
+    <div className="min-h-screen bg-transparent flex items-center justify-center p-4">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-display font-bold text-accent mb-2">Acadly</h1>
-          <p className="text-text-secondary">AI-driven assignment platform for professors</p>
+        <div className="text-center mb-10">
+          <h1 className="text-5xl font-display font-extrabold bg-gradient-to-r from-accent to-[#7c9cb6] bg-clip-text text-transparent mb-3">Acadly</h1>
+          <p className="text-slate-500 font-medium">AI-driven platform for professors</p>
         </div>
 
-        <Card>
-          <CardContent className="p-8">
-            <h2 className="text-2xl font-display font-semibold mb-6">
+        <div className="bg-white/60 backdrop-blur-3xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] rounded-[2rem] border border-white/60 overflow-hidden">
+          <div className="p-8 sm:p-10">
+            <h2 className="text-2xl font-display font-bold text-slate-800 mb-8 text-center">
               {isLogin ? 'Welcome back' : 'Create an account'}
             </h2>
             
             {error && (
-              <div className="mb-4 p-3 bg-danger/10 border border-danger/20 rounded-md text-danger text-sm">
+              <div className="mb-6 p-4 bg-danger/10 border border-danger/20 rounded-xl text-danger text-sm font-medium">
                 {error}
               </div>
             )}
             
             {success && (
-              <div className="mb-4 p-3 bg-success/10 border border-success/20 rounded-md text-success text-sm">
+              <div className="mb-6 p-4 bg-success/10 border border-success/20 rounded-xl text-success text-sm font-medium">
                 {success}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               {!isLogin && (
                 <Input
                   label="Full Name"
@@ -96,11 +96,11 @@ export default function Login() {
                   required
                 />
                 {isLogin && (
-                  <div className="text-right">
+                  <div className="text-right pt-1">
                     <button 
                       type="button" 
                       onClick={() => navigate('/professor/forgot-password')}
-                      className="text-xs text-accent hover:underline focus:outline-none"
+                      className="text-sm text-slate-500 hover:text-accent font-medium transition-colors focus:outline-none"
                     >
                       Forgot Password?
                     </button>
@@ -108,16 +108,20 @@ export default function Login() {
                 )}
               </div>
               
-              <Button type="submit" className="w-full mt-6" isLoading={loading}>
-                {isLogin ? 'Sign In' : 'Sign Up'}
-              </Button>
+              <button 
+                type="submit" 
+                disabled={loading}
+                className="w-full mt-8 bg-slate-900 text-white py-3 rounded-xl font-semibold shadow-lg shadow-slate-900/20 hover:scale-[1.02] transition-transform disabled:opacity-70"
+              >
+                {loading ? 'Processing...' : (isLogin ? 'Sign In' : 'Sign Up')}
+              </button>
             </form>
             
-            <div className="mt-6 text-center text-sm text-text-secondary">
+            <div className="mt-8 text-center text-sm font-medium text-slate-500">
               {isLogin ? "Don't have an account? " : "Already have an account? "}
               <button 
                 type="button" 
-                className="text-accent hover:underline font-medium focus:outline-none"
+                className="text-slate-900 hover:text-accent transition-colors focus:outline-none"
                 onClick={() => {
                   setIsLogin(!isLogin);
                   setError('');
@@ -127,8 +131,8 @@ export default function Login() {
                 {isLogin ? 'Sign up here' : 'Log in instead'}
               </button>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   );

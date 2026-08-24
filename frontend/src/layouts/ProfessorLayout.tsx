@@ -1,6 +1,6 @@
 import { Navigate, Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { LayoutDashboard, PlusCircle, LogOut, Settings, Hexagon } from 'lucide-react';
+import { LayoutDashboard, PlusCircle, LogOut, Settings, Hexagon, UserCircle } from 'lucide-react';
 
 export default function ProfessorLayout() {
   const { user, loading, logout } = useAuth();
@@ -44,12 +44,13 @@ export default function ProfessorLayout() {
             >
               <PlusCircle size={24} />
             </Link>
-            <button 
+            <Link 
+              to="/professor/profile"
               className="p-3 rounded-2xl transition-all duration-300 text-slate-500 hover:text-slate-800 hover:bg-white/50 mt-auto"
-              title="Settings"
+              title="Profile"
             >
-              <Settings size={24} />
-            </button>
+              <UserCircle size={24} />
+            </Link>
             <button 
               onClick={handleLogout} 
               className="p-3 rounded-2xl transition-all duration-300 text-slate-500 hover:text-danger hover:bg-white/50"
@@ -64,19 +65,11 @@ export default function ProfessorLayout() {
         <main className="flex-1 flex flex-col min-w-0 bg-transparent relative">
           
           {/* Top Header */}
-          <header className="h-20 flex items-center justify-between px-10 z-0">
+          <header className="h-20 flex items-center justify-between px-10 z-0 border-b border-white/20">
             <div className="flex items-center gap-3">
-              <span className="text-sm font-semibold text-slate-500 flex items-center gap-2">
-                <Hexagon size={16} /> Acadly v2.4
+              <span className="text-2xl font-display font-extrabold bg-gradient-to-r from-accent to-[#7c9cb6] bg-clip-text text-transparent flex items-center gap-2">
+                <Hexagon size={24} className="text-accent" /> Acadly
               </span>
-            </div>
-            <div className="flex items-center gap-4">
-              <span className="text-sm font-medium text-slate-700 bg-white/50 px-4 py-2 rounded-full shadow-sm border border-white/60">
-                Daily Nixtio
-              </span>
-              <button className="bg-slate-900 text-white text-sm font-medium px-5 py-2 rounded-full shadow-lg shadow-slate-900/20 hover:scale-105 transition-transform flex items-center gap-2">
-                <span className="text-lg leading-none">✨</span> Upgrade
-              </button>
             </div>
           </header>
 
