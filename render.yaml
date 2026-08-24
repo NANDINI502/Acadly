@@ -11,16 +11,16 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: FRONTEND_URL
-        value: https://acadly.vercel.app
+        value: https://acadly-tau.vercel.app
       - key: SMTP_SERVER
         value: smtp.gmail.com
       - key: SMTP_PORT
-        value: 587
+        value: "587"
       - key: SMTP_USERNAME
-        sync: false
+        value: axyz71555@gmail.com
       - key: SMTP_PASSWORD
         sync: false
       - key: SMTP_FROM_EMAIL
-        sync: false
+        value: axyz71555@gmail.com
       - key: PYTHON_VERSION
-        value: 3.11.0
+        value: "3.11.0"
