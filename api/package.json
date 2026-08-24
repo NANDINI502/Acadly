@@ -1,0 +1,8 @@
+{
+  "name": "acadly-api",
+  "version": "1.0.0",
+  "description": "Serverless Functions for Acadly",
+  "dependencies": {
+    "nodemailer": "^6.9.13"
+  }
+}
