@@ -1,27 +1,41 @@
-import resend
+import httpx
 import logging
 from app.config import settings
 
 logger = logging.getLogger(__name__)
 
-if hasattr(settings, 'RESEND_API_KEY') and settings.RESEND_API_KEY:
-    resend.api_key = settings.RESEND_API_KEY
-else:
-    logger.warning("RESEND_API_KEY not found in environment variables. Emails will not be sent.")
-
-def _send_resend_email(subject: str, html_content: str, to_email: str):
-    if not hasattr(settings, 'RESEND_API_KEY') or not settings.RESEND_API_KEY:
+def _send_brevo_email(subject: str, html_content: str, to_email: str):
+    # Brevo API Key
+    # We will use the same RESEND_API_KEY environment variable to avoid changing Render settings if possible,
+    # or look for BREVO_API_KEY. For simplicity, we'll check both.
+    api_key = getattr(settings, 'BREVO_API_KEY', None) or getattr(settings, 'RESEND_API_KEY', None)
+    
+    if not api_key:
         logger.info(f"Mock Email: To={to_email}, Subject={subject}")
         return
 
+    url = "https://api.brevo.com/v3/smtp/email"
+    headers = {
+        "accept": "application/json",
+        "api-key": api_key,
+        "content-type": "application/json"
+    }
+    payload = {
+        "sender": {
+            "name": "Acadly",
+            "email": settings.SMTP_FROM_EMAIL or "acadly@example.com"
+        },
+        "to": [{"email": to_email}],
+        "subject": subject,
+        "htmlContent": html_content
+    }
+
     try:
-        r = resend.Emails.send({
-            "from": settings.SMTP_FROM_EMAIL or "onboarding@resend.dev",
-            "to": to_email,
-            "subject": subject,
-            "html": html_content
-        })
-        logger.info(f"Email sent successfully to {to_email}. ID: {r.get('id', 'unknown')}")
+        response = httpx.post(url, headers=headers, json=payload, timeout=10.0)
+        if response.status_code in (201, 202):
+            logger.info(f"Email sent successfully to {to_email}.")
+        else:
+            logger.error(f"Failed to send email to {to_email}. Brevo API Error: {response.status_code} - {response.text}")
     except Exception as e:
         logger.error(f"Failed to send email to {to_email}: {e}")
 
@@ -39,7 +53,7 @@ def send_assignment_email(student_email: str, student_name: str, assignment_topi
         </body>
     </html>
     """
-    _send_resend_email(f"New Assignment: {assignment_topic}", html_content, student_email)
+    _send_brevo_email(f"New Assignment: {assignment_topic}", html_content, student_email)
 
 def send_evaluation_email(student_email: str, student_name: str, assignment_title: str, score: float, max_score: float, results_link: str):
     html_content = f"""
@@ -55,4 +69,4 @@ def send_evaluation_email(student_email: str, student_name: str, assignment_titl
         </body>
     </html>
     """
-    _send_resend_email(f"Results Available: {assignment_title}", html_content, student_email)
+    _send_brevo_email(f"Results Available: {assignment_title}", html_content, student_email)
