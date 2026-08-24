@@ -29,6 +29,7 @@ def _send_email(subject: str, html_content: str, to_email: str):
     message.attach(html_part)
 
     try:
+        logger.info(f"✅ EMAIL DEBUG: Attempting to send email to {to_email} via {smtp_server}:{smtp_port}")
         if smtp_port == 465:
             # SSL connection
             context = ssl.create_default_context()
@@ -45,9 +46,11 @@ def _send_email(subject: str, html_content: str, to_email: str):
                 server.login(smtp_user, smtp_pass)
                 server.sendmail(smtp_from, to_email, message.as_string())
 
-        logger.info(f"Email sent successfully to {to_email}")
+        logger.info(f"✅ EMAIL DEBUG: Successfully sent email to {to_email}")
     except Exception as e:
-        logger.error(f"Failed to send email to {to_email}: {e}")
+        logger.error(f"❌ EMAIL DEBUG: FAILED to send email to {to_email}. Error details: {str(e)}")
+        import traceback
+        logger.error(f"❌ EMAIL DEBUG: Traceback: {traceback.format_exc()}")
 
 def send_assignment_email(student_email: str, student_name: str, assignment_topic: str, access_link: str, deadline: str):
     html_content = f"""

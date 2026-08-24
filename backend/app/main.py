@@ -6,6 +6,8 @@ from app.api.student_access import router as student_access_router
 from app.api.submissions import router as submissions_router
 from app.api.disputes import router as disputes_router
 from app.api.dashboard import router as dashboard_router
+from app.services.email_service import _send_email
+import traceback
 from app.database import engine, Base
 import app.models
 from app.config import settings
@@ -49,6 +51,15 @@ async def startup_event():
             await conn.execute(text("ALTER TABLE professors ADD COLUMN reset_token_expiry TIMESTAMP"))
         except Exception:
             pass
+
+@app.post("/api/debug-email")
+async def debug_email(req: dict):
+    # This will directly test the email function and return any exception traceback
+    try:
+        _send_email("Test Subject", "<p>Test Content</p>", req.get("email"))
+        return {"status": "success", "message": "Email sent without raising exceptions. Check logs for success."}
+    except Exception as e:
+        return {"status": "error", "message": str(e), "traceback": traceback.format_exc()}
 
 app.include_router(auth_router, prefix="/api/auth", tags=["auth"])
 app.include_router(assignments_router, prefix="/api/assignments", tags=["assignments"])
