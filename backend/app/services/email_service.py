@@ -114,3 +114,82 @@ def send_password_reset_email(professor_email: str, professor_name: str, reset_l
     </html>
     """
     _send_email("Reset your Acadly Password", html_content, professor_email)
+
+import time
+
+def send_bulk_assignment_emails(emails_data: list):
+    """
+    Send bulk emails reusing a single SMTP connection to avoid rate limiting.
+    emails_data should be a list of dicts:
+    [{"student_email": "...", "student_name": "...", "assignment_topic": "...", "access_link": "...", "deadline": "..."}]
+    """
+    smtp_user = settings.SMTP_USERNAME
+    smtp_pass = settings.SMTP_PASSWORD
+    smtp_server = settings.SMTP_SERVER
+    smtp_port = settings.SMTP_PORT
+    smtp_from = settings.SMTP_FROM_EMAIL
+
+    if not smtp_user or not smtp_pass:
+        logger.info(f"[MOCK EMAIL] Bulk send skipped. Credentials not set. ({len(emails_data)} emails)")
+        return
+
+    logger.info(f"✅ EMAIL DEBUG: Starting bulk send for {len(emails_data)} emails via {smtp_server}:{smtp_port}")
+    success_count = 0
+    fail_count = 0
+
+    try:
+        context = ssl.create_default_context()
+        # Open ONE connection for the entire loop
+        if smtp_port == 465:
+            server = smtplib.SMTP_SSL(smtp_server, smtp_port, context=context)
+            server.login(smtp_user, smtp_pass)
+        else:
+            server = smtplib.SMTP(smtp_server, smtp_port)
+            server.ehlo()
+            server.starttls(context=context)
+            server.ehlo()
+            server.login(smtp_user, smtp_pass)
+
+        # Loop through emails using the shared connection
+        for data in emails_data:
+            to_email = data["student_email"]
+            try:
+                html_content = f"""
+                <html>
+                    <body style="font-family: Arial, sans-serif; color: #333;">
+                        <h2>Hello {data["student_name"]},</h2>
+                        <p>You have a new assignment for <strong>{data["assignment_topic"]}</strong>.</p>
+                        <p><strong>Deadline:</strong> {data["deadline"]}</p>
+                        <p>Please use the link below to access your assignment:</p>
+                        <a href="{data["access_link"]}" style="display:inline-block;padding:10px 20px;background-color:#4CAF50;color:white;text-decoration:none;border-radius:5px;margin: 10px 0;">Access Assignment</a>
+                        <br/><br/>
+                        <p>Best,<br/>Acadly Team</p>
+                    </body>
+                </html>
+                """
+                
+                message = MIMEMultipart("alternative")
+                message["Subject"] = f"New Assignment: {data['assignment_topic']}"
+                message["From"] = f"Acadly <{smtp_from}>"
+                message["To"] = to_email
+                message.attach(MIMEText(html_content, "html"))
+
+                server.sendmail(smtp_from, to_email, message.as_string())
+                logger.info(f"✅ EMAIL DEBUG (Bulk): Successfully sent to {to_email}")
+                success_count += 1
+                
+                # Sleep to avoid Gmail rate-limiting (1.5 seconds)
+                time.sleep(1.5)
+                
+            except Exception as e:
+                logger.error(f"❌ EMAIL DEBUG (Bulk): Failed to send to {to_email}. Error: {str(e)}")
+                fail_count += 1
+
+        server.quit()
+        logger.info(f"✅ EMAIL DEBUG: Bulk send complete. Success: {success_count}, Failed: {fail_count}")
+
+    except Exception as e:
+        logger.error(f"❌ EMAIL DEBUG (Bulk connection): Failed to establish bulk connection or auth. Error: {str(e)}")
+        import traceback
+        logger.error(f"❌ EMAIL DEBUG: Traceback: {traceback.format_exc()}")
+

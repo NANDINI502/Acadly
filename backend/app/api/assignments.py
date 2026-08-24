@@ -11,7 +11,7 @@ from app.schemas.assignment import AssignmentResponse, AssignmentListResponse, A
 from app.middleware.auth import get_current_professor
 from app.services.roster_parser import parse_roster_file
 from app.services.auth_service import generate_student_token
-from app.services.email_service import send_assignment_email
+from app.services.email_service import send_bulk_assignment_emails
 from app.services.question_generator import generate_questions_for_student
 from datetime import datetime, timedelta
 from app.config import settings
@@ -68,6 +68,7 @@ async def create_assignment(
     
     token_expiry = new_assignment.deadline + timedelta(days=14)
     first_token = None
+    bulk_emails_data = []
     
     for entry in roster_entries:
         res = await db.execute(select(Student).where(Student.email == entry.email))
@@ -101,14 +102,16 @@ async def create_assignment(
         
         # Optionally send notification email
         access_link = f"{settings.FRONTEND_URL}/a/{token}"
-        background_tasks.add_task(
-            send_assignment_email,
-            student_email=student.email,
-            student_name=student.name,
-            assignment_topic=", ".join(new_assignment.topics),
-            access_link=access_link,
-            deadline=str(new_assignment.deadline)
-        )
+        bulk_emails_data.append({
+            "student_email": student.email,
+            "student_name": student.name,
+            "assignment_topic": ", ".join(new_assignment.topics),
+            "access_link": access_link,
+            "deadline": str(new_assignment.deadline)
+        })
+
+    if bulk_emails_data:
+        background_tasks.add_task(send_bulk_assignment_emails, bulk_emails_data)
 
     resp = AssignmentResponse(
         id=new_assignment.id,
