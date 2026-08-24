@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
-import { Card, CardContent } from '../../components/ui/Card';
 import { api } from '../../api/client';
 
 export default function ResetPassword() {
@@ -39,31 +37,31 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-surface flex items-center justify-center p-4">
+    <div className="min-h-screen bg-transparent flex items-center justify-center p-4">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-display font-bold text-accent mb-2">Acadly</h1>
+        <div className="text-center mb-10">
+          <h1 className="text-5xl font-display font-extrabold bg-gradient-to-r from-accent to-[#7c9cb6] bg-clip-text text-transparent mb-3">Acadly</h1>
         </div>
 
-        <Card>
-          <CardContent className="p-8">
-            <h2 className="text-2xl font-display font-semibold mb-6">Reset Password</h2>
+        <div className="bg-white/60 backdrop-blur-3xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] rounded-[2rem] border border-white/60 overflow-hidden">
+          <div className="p-8 sm:p-10">
+            <h2 className="text-2xl font-display font-bold text-slate-800 mb-6">Reset Password</h2>
             
             {error && (
-              <div className="mb-4 p-3 bg-danger/10 border border-danger/20 rounded-md text-danger text-sm">
+              <div className="mb-6 p-4 bg-danger/10 border border-danger/20 rounded-xl text-danger text-sm font-medium">
                 {error}
               </div>
             )}
             
             {success && (
-              <div className="mb-4 p-3 bg-success/10 border border-success/20 rounded-md text-success text-sm">
+              <div className="mb-6 p-4 bg-success/10 border border-success/20 rounded-xl text-success text-sm font-medium">
                 {success}
-                <p className="mt-1 text-xs">Redirecting to login...</p>
+                <p className="mt-2 text-xs opacity-80">Redirecting to login...</p>
               </div>
             )}
 
             {!success ? (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <Input
                   label="New Password"
                   type="password"
@@ -81,19 +79,23 @@ export default function ResetPassword() {
                   required
                 />
                 
-                <Button type="submit" className="w-full mt-6" isLoading={loading}>
-                  Reset Password
-                </Button>
+                <button 
+                  type="submit" 
+                  disabled={loading}
+                  className="w-full mt-8 bg-slate-900 text-white py-3 rounded-xl font-semibold shadow-lg shadow-slate-900/20 hover:scale-[1.02] transition-transform disabled:opacity-70"
+                >
+                  {loading ? 'Processing...' : 'Reset Password'}
+                </button>
               </form>
             ) : null}
             
-            <div className="mt-6 text-center">
-              <Link to="/professor/login" className="text-accent hover:underline text-sm font-medium">
+            <div className="mt-8 text-center">
+              <Link to="/professor/login" className="text-slate-900 hover:text-accent font-medium transition-colors text-sm">
                 Back to Login
               </Link>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   );
