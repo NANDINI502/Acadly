@@ -4,7 +4,7 @@ import { api } from '../api/client';
 interface AuthContextType {
   user: any;
   login: (email: string, password: string) => Promise<void>;
-  register: (name: string, email: string, password: string) => Promise<void>;
+  register: (name: string, email: string, password: string) => Promise<string>;
   logout: () => void;
   loading: boolean;
 }
