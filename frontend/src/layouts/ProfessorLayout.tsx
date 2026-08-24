@@ -67,8 +67,8 @@ export default function ProfessorLayout() {
           {/* Top Header */}
           <header className="h-20 flex items-center justify-between px-10 z-0 border-b border-white/20">
             <div className="flex items-center gap-3">
-              <span className="text-2xl font-display font-extrabold bg-gradient-to-r from-accent to-[#7c9cb6] bg-clip-text text-transparent flex items-center gap-2">
-                <Hexagon size={24} className="text-accent" /> Acadly
+              <span className="text-3xl font-extrabold tracking-tighter text-slate-900 flex items-center gap-2" style={{ fontFamily: 'Inter, sans-serif' }}>
+                <Hexagon size={24} className="text-blue-600" /> Acadly<span className="text-blue-600 -ml-1">.</span>
               </span>
             </div>
           </header>

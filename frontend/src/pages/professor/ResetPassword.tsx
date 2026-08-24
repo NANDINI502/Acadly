@@ -40,7 +40,9 @@ export default function ResetPassword() {
     <div className="min-h-screen bg-transparent flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-10">
-          <h1 className="text-5xl font-display font-extrabold bg-gradient-to-r from-accent to-[#7c9cb6] bg-clip-text text-transparent mb-3">Acadly</h1>
+          <h1 className="text-6xl font-extrabold tracking-tighter text-slate-900 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>
+            Acadly<span className="text-blue-600">.</span>
+          </h1>
         </div>
 
         <div className="bg-white/60 backdrop-blur-3xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] rounded-[2rem] border border-white/60 overflow-hidden">
