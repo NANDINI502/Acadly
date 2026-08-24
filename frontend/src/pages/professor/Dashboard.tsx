@@ -30,28 +30,28 @@ export default function Dashboard() {
   if (loading) return <div className="flex items-center justify-center h-full">Loading dashboard...</div>;
 
   return (
-    <div className="h-full flex flex-col items-center max-w-5xl mx-auto pb-48 px-4">
+    <div className="h-full flex flex-col items-center max-w-6xl mx-auto pb-8 px-4">
       {/* Header Area with Mascot */}
-      <div className="w-full flex items-center justify-between mb-10 pt-10">
-        <div className="max-w-xl relative z-10">
-          <h1 className="text-5xl font-display font-medium text-slate-800 leading-[1.1] tracking-tight">
+      <div className="w-full flex items-center justify-between mb-6 pt-4">
+        <div className="max-w-2xl relative z-10">
+          <h1 className="text-4xl font-display font-medium text-slate-800 leading-[1.1] tracking-tight">
             Hi Professor, Ready to Achieve Great Things?
           </h1>
         </div>
         
         {/* Mascot Image */}
-        <div className="relative z-0 w-64 h-64 -mt-10 mr-10 drop-shadow-[0_20px_50px_rgba(0,0,0,0.15)] animate-[bounce_4s_ease-in-out_infinite]">
-          <img src="/mascot.jpg" alt="AI Mascot" className="w-full h-full object-cover rounded-full shadow-[0_0_40px_rgba(255,255,255,0.8)]" style={{ clipPath: "circle(48% at 50% 50%)" }} />
-          <div className="absolute -top-4 -right-12 bg-white px-4 py-2 rounded-2xl shadow-lg rounded-bl-none border border-slate-100 animate-pulse">
-            <p className="text-xs font-medium text-slate-700">Hey there! 👋<br/>Need a boost?</p>
+        <div className="relative z-0 w-32 h-32 mr-4 drop-shadow-[0_10px_30px_rgba(0,0,0,0.15)] animate-[bounce_4s_ease-in-out_infinite]">
+          <img src="/mascot.jpg" alt="AI Mascot" className="w-full h-full object-cover rounded-full shadow-[0_0_20px_rgba(255,255,255,0.8)]" style={{ clipPath: "circle(48% at 50% 50%)" }} />
+          <div className="absolute -top-2 -right-8 bg-white px-3 py-1.5 rounded-xl shadow-lg rounded-bl-none border border-slate-100 animate-pulse">
+            <p className="text-[10px] font-medium text-slate-700 leading-tight">Hey there! 👋</p>
           </div>
         </div>
       </div>
 
       <DashboardCards stats={stats} />
 
-      <div className="w-full max-w-5xl mt-4 bg-white/60 backdrop-blur-3xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] border border-white/60 rounded-[2rem] overflow-hidden">
-        <div className="px-8 py-6 border-b border-white/40 flex justify-between items-center">
+      <div className="w-full max-w-6xl bg-white/60 backdrop-blur-3xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] border border-white/60 rounded-[2rem] overflow-hidden">
+        <div className="px-6 py-4 border-b border-white/40 flex justify-between items-center">
           <h2 className="text-2xl font-display font-bold text-slate-800">Recent Assignments</h2>
           <Link to="/professor/assignments/new">
             <button className="bg-slate-900 text-white px-5 py-2.5 rounded-xl text-sm font-medium shadow-lg shadow-slate-900/20 hover:scale-105 transition-transform">
