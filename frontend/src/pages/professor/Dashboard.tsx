@@ -30,7 +30,7 @@ export default function Dashboard() {
   if (loading) return <div className="flex items-center justify-center h-full">Loading dashboard...</div>;
 
   return (
-    <div className="h-full flex flex-col items-center max-w-6xl mx-auto pb-8 px-4">
+    <div className="min-h-full flex flex-col items-center max-w-6xl mx-auto pb-12 px-4">
       {/* Header Area with Mascot */}
       <div className="w-full flex items-center justify-between mb-6 pt-4">
         <div className="max-w-2xl relative z-10">
