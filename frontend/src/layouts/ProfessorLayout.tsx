@@ -1,6 +1,6 @@
 import { Navigate, Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { LayoutDashboard, PlusCircle, LogOut, Settings, Hexagon, UserCircle } from 'lucide-react';
+import { LayoutDashboard, PlusCircle, LogOut, Hexagon, UserCircle } from 'lucide-react';
 
 export default function ProfessorLayout() {
   const { user, loading, logout } = useAuth();
