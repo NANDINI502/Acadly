@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     OLLAMA_MODEL: str = "daa-llm"
     FRONTEND_URL: str = "https://acadly-tau.vercel.app"
     FAISS_INDEX_PATH: str = "data/faiss_index"
+    EMAIL_API_SECRET: str | None = None
 
     # SMTP Settings
     SMTP_SERVER: str = "smtp.gmail.com"
