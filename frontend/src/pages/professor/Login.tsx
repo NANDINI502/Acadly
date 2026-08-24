@@ -11,6 +11,7 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
   
   const { login, register } = useAuth();
@@ -19,15 +20,18 @@ export default function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setSuccess('');
     setLoading(true);
 
     try {
       if (isLogin) {
         await login(email, password);
+        navigate('/professor/dashboard');
       } else {
-        await register(name, email, password);
+        const msg = await register(name, email, password);
+        setSuccess(msg || 'Registration successful. Please check your email to verify your account.');
+        setIsLogin(true); // Switch to login view
       }
-      navigate('/professor/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.detail || err.response?.data?.message || 'Authentication failed. Please try again.');
     } finally {
@@ -54,6 +58,12 @@ export default function Login() {
                 {error}
               </div>
             )}
+            
+            {success && (
+              <div className="mb-4 p-3 bg-success/10 border border-success/20 rounded-md text-success text-sm">
+                {success}
+              </div>
+            )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               {!isLogin && (
@@ -76,14 +86,27 @@ export default function Login() {
                 required
               />
               
-              <Input
-                label="Password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                required
-              />
+              <div className="space-y-1">
+                <Input
+                  label="Password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  required
+                />
+                {isLogin && (
+                  <div className="text-right">
+                    <button 
+                      type="button" 
+                      onClick={() => navigate('/professor/forgot-password')}
+                      className="text-xs text-accent hover:underline focus:outline-none"
+                    >
+                      Forgot Password?
+                    </button>
+                  </div>
+                )}
+              </div>
               
               <Button type="submit" className="w-full mt-6" isLoading={loading}>
                 {isLogin ? 'Sign In' : 'Sign Up'}
@@ -98,6 +121,7 @@ export default function Login() {
                 onClick={() => {
                   setIsLogin(!isLogin);
                   setError('');
+                  setSuccess('');
                 }}
               >
                 {isLogin ? 'Sign up here' : 'Log in instead'}

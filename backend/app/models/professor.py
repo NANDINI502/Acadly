@@ -12,3 +12,7 @@ class Professor(Base):
     email: Mapped[str] = mapped_column(String, unique=True, index=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(String, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    is_verified: Mapped[bool] = mapped_column(default=False)
+    verification_token: Mapped[str] = mapped_column(String, nullable=True)
+    reset_token: Mapped[str] = mapped_column(String, nullable=True)
+    reset_token_expiry: Mapped[datetime] = mapped_column(DateTime, nullable=True)

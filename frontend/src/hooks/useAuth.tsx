@@ -35,8 +35,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const register = async (name: string, email: string, password: string) => {
-    await api.auth.register({ name, email, password });
-    await login(email, password);
+    const res = await api.auth.register({ name, email, password });
+    return res.data.message;
   };
 
   const logout = () => {

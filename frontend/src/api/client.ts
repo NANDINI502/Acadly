@@ -29,6 +29,9 @@ export const api = {
   auth: {
     login: (data: any) => apiClient.post('/auth/login', data),
     register: (data: any) => apiClient.post('/auth/register', data),
+    verifyEmail: (token: string) => apiClient.get(`/auth/verify/${token}`),
+    forgotPassword: (data: { email: string }) => apiClient.post('/auth/forgot-password', data),
+    resetPassword: (data: any) => apiClient.post('/auth/reset-password', data),
     getMe: () => apiClient.get('/auth/me'),
   },
   assignments: {

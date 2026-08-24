@@ -20,11 +20,35 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+from sqlalchemy import text
+
 @app.on_event("startup")
 async def startup_event():
     async with engine.begin() as conn:
         # Create all tables if they don't exist
         await conn.run_sync(Base.metadata.create_all)
+        
+        # Safely add new columns to professors table (ignore errors if they already exist)
+        try:
+            # Set default true for existing users
+            await conn.execute(text("ALTER TABLE professors ADD COLUMN is_verified BOOLEAN DEFAULT TRUE"))
+        except Exception:
+            pass
+            
+        try:
+            await conn.execute(text("ALTER TABLE professors ADD COLUMN verification_token VARCHAR"))
+        except Exception:
+            pass
+            
+        try:
+            await conn.execute(text("ALTER TABLE professors ADD COLUMN reset_token VARCHAR"))
+        except Exception:
+            pass
+            
+        try:
+            await conn.execute(text("ALTER TABLE professors ADD COLUMN reset_token_expiry TIMESTAMP"))
+        except Exception:
+            pass
 
 app.include_router(auth_router, prefix="/api/auth", tags=["auth"])
 app.include_router(assignments_router, prefix="/api/assignments", tags=["assignments"])

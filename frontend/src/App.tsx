@@ -5,6 +5,9 @@ import ProfessorLayout from './layouts/ProfessorLayout';
 import StudentLayout from './layouts/StudentLayout';
 
 import Login from './pages/professor/Login';
+import VerifyEmail from './pages/professor/VerifyEmail';
+import ForgotPassword from './pages/professor/ForgotPassword';
+import ResetPassword from './pages/professor/ResetPassword';
 import Dashboard from './pages/professor/Dashboard';
 import CreateAssignment from './pages/professor/CreateAssignment';
 import AssignmentDetail from './pages/professor/AssignmentDetail';
@@ -20,6 +23,9 @@ function App() {
           <Route path="/" element={<Navigate to="/professor/login" replace />} />
           
           <Route path="/professor/login" element={<Login />} />
+          <Route path="/professor/verify/:token" element={<VerifyEmail />} />
+          <Route path="/professor/forgot-password" element={<ForgotPassword />} />
+          <Route path="/professor/reset-password/:token" element={<ResetPassword />} />
           
           <Route element={<ProfessorLayout />}>
             <Route path="/professor/dashboard" element={<Dashboard />} />
