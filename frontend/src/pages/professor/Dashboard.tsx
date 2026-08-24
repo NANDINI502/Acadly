@@ -1,26 +1,17 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Button } from '../../components/ui/Button';
 import { DashboardCards } from '../../components/professor/DashboardCards';
-import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '../../components/ui/Table';
-import { Badge } from '../../components/ui/Badge';
 import { api } from '../../api/client';
 
 export default function Dashboard() {
   const [stats, setStats] = useState({ totalAssignments: 0, activeSubmissions: 0, needsReview: 0 });
-  const [assignments, setAssignments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const [statsRes, assignmentsRes] = await Promise.all([
-          api.dashboard.getSummary(),
-          api.assignments.list()
-        ]);
-        
+        const statsRes = await api.dashboard.getSummary();
         setStats(statsRes.data);
-        setAssignments(assignmentsRes.data);
       } catch (err) {
         console.error("Failed to fetch dashboard data", err);
       } finally {
