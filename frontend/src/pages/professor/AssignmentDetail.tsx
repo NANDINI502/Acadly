@@ -72,21 +72,21 @@ export default function AssignmentDetail() {
   if (!assignment) return <div>Assignment not found</div>;
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="space-y-1">
-          <div className="flex items-center gap-4 text-sm text-text-secondary">
-            <Link to="/professor/dashboard" className="hover:text-accent">Dashboard</Link>
+    <div className="flex flex-col w-full max-w-6xl mx-auto px-6 py-8 space-y-6">
+      <div className="flex items-start justify-between gap-4">
+        <div className="space-y-1 min-w-0 flex-1">
+          <div className="flex items-center gap-2 text-sm text-slate-500 mb-2">
+            <Link to="/professor/dashboard" className="hover:text-blue-600 transition-colors">Dashboard</Link>
             <span>/</span>
-            <span className="text-text-primary font-medium">{assignment.title}</span>
+            <span className="text-slate-700 font-medium truncate">{assignment.title}</span>
           </div>
-          <h1 className="text-3xl font-display font-bold text-text-primary">{assignment.title}</h1>
-          <div className="flex gap-4 text-sm text-text-secondary">
-            <span>Invite Link: <a href={`${window.location.origin}/a/${assignment.inviteToken}`} className="text-accent hover:underline" target="_blank" rel="noreferrer">{window.location.origin}/a/{assignment.inviteToken}</a></span>
+          <h1 className="text-3xl font-display font-bold text-slate-800 tracking-tight">{assignment.title}</h1>
+          <div className="flex gap-4 text-sm text-slate-500 mt-2">
+            <span className="truncate block">Invite Link: <a href={`${window.location.origin}/a/${assignment.inviteToken}`} className="text-blue-600 hover:underline break-all" target="_blank" rel="noreferrer">{window.location.origin}/a/{assignment.inviteToken}</a></span>
           </div>
         </div>
-        <div className="flex gap-3">
-          <Button variant="outline" onClick={handleExport}>
+        <div className="flex gap-3 flex-shrink-0 pt-6">
+          <Button variant="outline" onClick={handleExport} className="bg-white/50 backdrop-blur-sm border-white/60 hover:bg-white/80 text-slate-700 shadow-sm rounded-xl">
             <svg className="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
@@ -95,15 +95,15 @@ export default function AssignmentDetail() {
         </div>
       </div>
 
-      <div className="flex border-b border-border mb-6">
+      <div className="flex border-b border-white/30 mb-6">
         <button 
-          className={`py-3 px-6 font-medium text-sm transition-colors border-b-2 ${activeTab === 'submissions' ? 'border-accent text-accent' : 'border-transparent text-text-secondary hover:text-text-primary'}`}
+          className={`py-3 px-6 font-medium text-sm transition-colors border-b-2 ${activeTab === 'submissions' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-500 hover:text-slate-800'}`}
           onClick={() => setActiveTab('submissions')}
         >
           Submissions
         </button>
         <button 
-          className={`py-3 px-6 font-medium text-sm transition-colors border-b-2 ${activeTab === 'patterns' ? 'border-accent text-accent' : 'border-transparent text-text-secondary hover:text-text-primary'}`}
+          className={`py-3 px-6 font-medium text-sm transition-colors border-b-2 ${activeTab === 'patterns' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-500 hover:text-slate-800'}`}
           onClick={() => setActiveTab('patterns')}
         >
           Mistake Patterns
@@ -111,37 +111,37 @@ export default function AssignmentDetail() {
       </div>
 
       {activeTab === 'submissions' && (
-        <div className="flex gap-6">
-          <div className={`transition-all ${selectedStudentId ? 'w-1/3' : 'w-full'}`}>
-            <Card>
+        <div className="flex gap-6 h-[600px]">
+          <div className={`transition-all duration-300 ${selectedStudentId ? 'w-1/3' : 'w-full'}`}>
+            <div className="h-full bg-white/60 backdrop-blur-3xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] border border-white/60 rounded-2xl overflow-hidden flex flex-col">
               <Table>
-                <TableHeader>
+                <TableHeader className="bg-white/40">
                   <TableRow>
-                    <TableHead>Student</TableHead>
-                    <TableHead>Score</TableHead>
-                    <TableHead>Status</TableHead>
+                    <TableHead className="text-slate-600 font-medium">Student</TableHead>
+                    <TableHead className="text-slate-600 font-medium">Score</TableHead>
+                    <TableHead className="text-slate-600 font-medium">Status</TableHead>
                     <TableHead></TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody>
+                <TableBody className="overflow-y-auto">
                   {students.map((student) => (
                     <TableRow 
                       key={student.id} 
-                      className={`cursor-pointer ${selectedStudentId === student.id ? 'bg-surface-sunken' : ''}`}
+                      className={`cursor-pointer transition-colors ${selectedStudentId === student.id ? 'bg-white/80 shadow-sm' : 'hover:bg-white/40'}`}
                       onClick={() => setSelectedStudentId(student.id)}
                     >
-                      <TableCell className="font-medium">
+                      <TableCell className="font-medium text-slate-800">
                         {student.name}
-                        <div className="text-xs text-text-muted font-normal">{student.email}</div>
+                        <div className="text-xs text-slate-500 font-normal">{student.email}</div>
                       </TableCell>
-                      <TableCell>{student.score !== null ? `${student.score} / ${student.maxScore}` : '-'}</TableCell>
+                      <TableCell className="text-slate-700">{student.score !== null ? `${student.score} / ${student.maxScore}` : '-'}</TableCell>
                       <TableCell>
                         <Badge variant={student.status === 'completed' ? 'success' : student.status === 'disputed' ? 'warning' : 'default'}>
                           {student.status.replace('_', ' ').toUpperCase()}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right">
-                        <svg className="w-5 h-5 text-text-muted inline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-5 h-5 text-slate-400 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                         </svg>
                       </TableCell>
@@ -149,20 +149,20 @@ export default function AssignmentDetail() {
                   ))}
                   {students.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={4} className="text-center py-8 text-text-muted">No submissions yet.</TableCell>
+                      <TableCell colSpan={4} className="text-center py-8 text-slate-500">No submissions yet.</TableCell>
                     </TableRow>
                   )}
                 </TableBody>
               </Table>
-            </Card>
+            </div>
           </div>
           
           {selectedStudentId && (
-            <div className="w-2/3">
+            <div className="w-2/3 h-full">
               {studentDetail ? (
-                <div className="relative">
+                <div className="relative h-full bg-white/60 backdrop-blur-3xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] border border-white/60 rounded-2xl overflow-y-auto">
                   <button 
-                    className="absolute top-4 right-4 z-10 text-text-secondary hover:text-text-primary"
+                    className="absolute top-4 right-4 z-10 p-2 bg-white/50 rounded-full text-slate-500 hover:text-slate-800 hover:bg-white/80 transition-colors"
                     onClick={() => setSelectedStudentId(null)}
                   >
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -172,7 +172,7 @@ export default function AssignmentDetail() {
                   <StudentDetailView student={studentDetail} />
                 </div>
               ) : (
-                <div className="h-full flex items-center justify-center text-text-muted bg-surface-raised border border-border rounded-lg">
+                <div className="h-full flex items-center justify-center text-slate-500 bg-white/60 backdrop-blur-3xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] border border-white/60 rounded-2xl">
                   Loading student details...
                 </div>
               )}
