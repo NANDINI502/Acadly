@@ -1,3 +1,4 @@
+from typing import Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
@@ -8,7 +9,7 @@ class Settings(BaseSettings):
     OLLAMA_MODEL: str = "daa-llm"
     FRONTEND_URL: str = "https://acadly-tau.vercel.app"
     FAISS_INDEX_PATH: str = "data/faiss_index"
-    EMAIL_API_SECRET: str | None = None
+    EMAIL_API_SECRET: Optional[str] = None
 
     # SMTP Settings
     SMTP_SERVER: str = "smtp.gmail.com"
