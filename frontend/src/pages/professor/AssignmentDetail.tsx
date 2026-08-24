@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api } from '../../api/client';
 import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '../../components/ui/Table';
 import { Badge } from '../../components/ui/Badge';
 import { StudentDetailView } from '../../components/professor/StudentDetailView';
@@ -115,7 +114,7 @@ export default function AssignmentDetail() {
           <div className={`transition-all duration-300 ${selectedStudentId ? 'w-1/3' : 'w-full'}`}>
             <div className="h-full bg-white/60 backdrop-blur-3xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] border border-white/60 rounded-2xl overflow-hidden flex flex-col">
               <Table>
-                <TableHeader className="bg-white/40">
+                <TableHeader>
                   <TableRow>
                     <TableHead className="text-slate-600 font-medium">Student</TableHead>
                     <TableHead className="text-slate-600 font-medium">Score</TableHead>
@@ -123,7 +122,7 @@ export default function AssignmentDetail() {
                     <TableHead></TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody className="overflow-y-auto">
+                <TableBody>
                   {students.map((student) => (
                     <TableRow 
                       key={student.id} 
