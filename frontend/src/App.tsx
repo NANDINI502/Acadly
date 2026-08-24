@@ -9,6 +9,7 @@ import VerifyEmail from './pages/professor/VerifyEmail';
 import ForgotPassword from './pages/professor/ForgotPassword';
 import ResetPassword from './pages/professor/ResetPassword';
 import Dashboard from './pages/professor/Dashboard';
+import Profile from './pages/professor/Profile';
 import CreateAssignment from './pages/professor/CreateAssignment';
 import AssignmentDetail from './pages/professor/AssignmentDetail';
 
@@ -29,6 +30,7 @@ function App() {
           
           <Route element={<ProfessorLayout />}>
             <Route path="/professor/dashboard" element={<Dashboard />} />
+            <Route path="/professor/profile" element={<Profile />} />
             <Route path="/professor/assignments/new" element={<CreateAssignment />} />
             <Route path="/professor/assignments/:id" element={<AssignmentDetail />} />
           </Route>

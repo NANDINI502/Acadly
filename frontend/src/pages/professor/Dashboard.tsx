@@ -5,13 +5,18 @@ import { api } from '../../api/client';
 
 export default function Dashboard() {
   const [stats, setStats] = useState({ totalAssignments: 0, activeSubmissions: 0, needsReview: 0 });
+  const [assignments, setAssignments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const statsRes = await api.dashboard.getSummary();
+        const [statsRes, assignmentsRes] = await Promise.all([
+          api.dashboard.getSummary(),
+          api.assignments.list()
+        ]);
         setStats(statsRes.data);
+        setAssignments(assignmentsRes.data);
       } catch (err) {
         console.error("Failed to fetch dashboard data", err);
       } finally {
@@ -45,24 +50,57 @@ export default function Dashboard() {
 
       <DashboardCards stats={stats} />
 
-      {/* Quick Actions Floating Bar */}
-      <div className="fixed bottom-12 left-1/2 transform -translate-x-1/2 bg-white/70 backdrop-blur-2xl border border-white/60 p-2 rounded-[2rem] shadow-[0_20px_60px_-10px_rgba(0,0,0,0.1)] flex flex-col gap-2 z-50 w-full max-w-2xl transition-all duration-300 hover:bg-white/90">
-        <div className="px-4 py-2 flex items-center justify-between border-b border-slate-200/50">
-          <span className="text-xs font-medium text-slate-500">✨ Quick Actions</span>
-          <span className="text-xs font-medium text-slate-400">Powered by Acadly AI</span>
-        </div>
-        <div className="flex items-center gap-3 p-2">
-          <div className="flex-1 bg-transparent border-none flex items-center px-4 text-slate-600 text-sm">
-            <span className="mr-3 opacity-50">+</span> Ask Assistant to grade or summarize...
-          </div>
+      <div className="w-full max-w-5xl mt-4 bg-white/60 backdrop-blur-3xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] border border-white/60 rounded-[2rem] overflow-hidden">
+        <div className="px-8 py-6 border-b border-white/40 flex justify-between items-center">
+          <h2 className="text-2xl font-display font-bold text-slate-800">Recent Assignments</h2>
           <Link to="/professor/assignments/new">
-            <button className="bg-slate-900 text-white px-6 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 shadow-lg shadow-slate-900/20 hover:scale-105 transition-transform">
-              Create Assignment
+            <button className="bg-slate-900 text-white px-5 py-2.5 rounded-xl text-sm font-medium shadow-lg shadow-slate-900/20 hover:scale-105 transition-transform">
+              + New Assignment
             </button>
           </Link>
-          <button className="bg-white text-slate-700 border border-slate-200 px-6 py-2.5 rounded-full text-sm font-medium hover:bg-slate-50 transition-colors">
-            View Analytics
-          </button>
+        </div>
+        
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-slate-200/50 bg-slate-50/50">
+                <th className="px-8 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Title</th>
+                <th className="px-8 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Created At</th>
+                <th className="px-8 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Submissions</th>
+                <th className="px-8 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+                <th className="px-8 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100/50">
+              {assignments.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="px-8 py-12 text-center text-slate-500 font-medium">
+                    No assignments created yet.
+                  </td>
+                </tr>
+              ) : (
+                assignments.map((assignment) => (
+                  <tr key={assignment.id} className="hover:bg-white/40 transition-colors">
+                    <td className="px-8 py-4 font-medium text-slate-800">{assignment.title}</td>
+                    <td className="px-8 py-4 text-slate-600">{new Date(assignment.created_at || assignment.createdAt).toLocaleDateString()}</td>
+                    <td className="px-8 py-4 text-slate-600">{assignment.submissionCount || 0}</td>
+                    <td className="px-8 py-4">
+                      <span className={`px-3 py-1 rounded-full text-xs font-semibold ${assignment.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-700'}`}>
+                        {assignment.status || 'Active'}
+                      </span>
+                    </td>
+                    <td className="px-8 py-4 text-right">
+                      <Link to={`/professor/assignments/${assignment.id}`}>
+                        <button className="text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline">
+                          View Details
+                        </button>
+                      </Link>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
