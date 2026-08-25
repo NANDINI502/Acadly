@@ -71,3 +71,9 @@ app.include_router(dashboard_router, prefix="/api/dashboard", tags=["dashboard"]
 @app.get("/")
 def root():
     return {"message": "Welcome to Acadly API"}
+
+@app.get("/health")
+def health():
+    """Health check endpoint for keep-alive pings and monitoring."""
+    return {"status": "ok", "smtp_configured": bool(settings.SMTP_USERNAME and settings.SMTP_PASSWORD)}
+
